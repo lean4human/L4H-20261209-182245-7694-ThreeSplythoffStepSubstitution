@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "There are two piles of nonnegative integer sizes, with the smaller written first. Under normal play, a player with no legal move loses. One may remove a positive number of counters from just one pile",
+      "id": "piles-and-single-moves",
+      "lean_fragment": "abbrev ThreeSplythoffPosition := ℕ × ℕ\n\ndef threeSplythoffSorted (x y : ℕ) : ThreeSplythoffPosition :=\n  (min x y, max x y)\n\ndef threeSplythoffMove (p q : ThreeSplythoffPosition) : Prop :=\n  (∃ x : ℕ, x < p.1 ∧ q = threeSplythoffSorted x p.2) ∨\n  (∃ y : ℕ, y < p.2 ∧ q = threeSplythoffSorted p.1 y) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "or remove positive numbers $r$ and $s$ from the two piles, respectively, with $|r-s|<3$. In either case the piles must contain at least the numbers removed.",
+      "id": "double-removals",
+      "lean_fragment": "  (∃ r s : ℕ,\n    0 < r ∧ r ≤ p.1 ∧ 0 < s ∧ s ≤ p.2 ∧ r < s + 3 ∧ s < r + 3 ∧\n    (q = threeSplythoffSorted (p.1 - r) (p.2 - s) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If the two-pile removal clears one pile, the player may split a remaining pile into two nonempty piles in the same move. Each move strictly decreases the total number of counters.",
+      "id": "splits",
+      "lean_fragment": "      ((r = p.1 ∨ s = p.2) ∧ 0 < q.1 ∧ q.1 ≤ q.2 ∧\n        q.1 + q.2 = (p.1 - r) + (p.2 - s))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The terminal position $(0,0)$ is a $\\mathcal P$-position. The step sequence starts at the first nonzero table entry, $(1,4)$.",
+      "id": "normal-play-and-first-entry",
+      "lean_fragment": "def threeSplythoffLosingWithin : ℕ → ThreeSplythoffPosition → Prop\n  | 0, _ => True\n  | n + 1, p =>\n      ∀ q : ThreeSplythoffPosition,\n        threeSplythoffMove p q → ¬ threeSplythoffLosingWithin n q\n\ndef threeSplythoffLosing (p : ThreeSplythoffPosition) : Prop :=\n  threeSplythoffLosingWithin (p.1 + p.2) p\n\ndef threeSplythoffTable (pos : ℕ → ThreeSplythoffPosition) : Prop :=\n  (∀ n : ℕ, (pos n).1 < (pos (n + 1)).1) ∧\n  (∀ p : ThreeSplythoffPosition,\n    (∃ n : ℕ, pos n = p) ↔ p.1 ≤ p.2 ∧ p ≠ (0, 0) ∧ threeSplythoffLosing p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "List all nonzero $\\mathcal P$-positions of 3-Splythoff Nim in increasing order of the smaller pile size $A_n$. Write the resulting sequence as $(A_n,B_n)_{n\\ge 0}$, where $A_n\\le B_n$. A $\\mathcal P$-position is a position in which the player to move loses under optimal play.",
+      "id": "complete-increasing-table",
+      "lean_fragment": "def threeSplythoffTable (pos : ℕ → ThreeSplythoffPosition) : Prop :=\n  (∀ n : ℕ, (pos n).1 < (pos (n + 1)).1) ∧\n  (∀ p : ThreeSplythoffPosition,\n    (∃ n : ℕ, pos n = p) ↔ p.1 ≤ p.2 ∧ p ≠ (0, 0) ∧ threeSplythoffLosing p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the step between consecutive entries by\n$$\ns_n=(A_{n+1}-A_n,\\ B_{n+1}-B_n)\\qquad(n\\ge 0).\n$$",
+      "id": "integer-successive-differences",
+      "lean_fragment": "def threeSplythoffStep (p q : ThreeSplythoffPosition) : ℤ × ℤ :=\n  ((q.1 : ℤ) - (p.1 : ℤ), (q.2 : ℤ) - (p.2 : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a one-to-one assignment $d:\\{0,1,2\\}\\to\\mathbb Z^2$ of letters to step vectors, an infinite word $w=w_0w_1w_2\\cdots$ that uses all three letters, and a substitution $\\sigma$ on $\\{0,1,2\\}$ such that\n$$\nd(w_n)=s_n\\quad(n\\ge 0),\\qquad \\sigma(w)=w\\,?\n$$",
+      "id": "three-letter-coding",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (pos : ℕ → ThreeSplythoffPosition) (word : ℕ → Fin 3)\n    (decode : Fin 3 → ℤ × ℤ) (substitution : Fin 3 → List (Fin 3)),\n    threeSplythoffTable pos ∧ Function.Surjective word ∧ Function.Injective decode ∧\n    (∀ n : ℕ, decode (word n) = threeSplythoffStep (pos n) (pos (n + 1))) ∧\n    threeSplythoffFixedWord word substitution",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The substitution replaces each letter by a nonempty finite word, at least one of length at least two, and acts on $w$ by concatenation.",
+      "id": "nonerasing-and-expanding-substitution",
+      "lean_fragment": "  (∀ c : Fin 3, 0 < (substitution c).length) ∧\n  (∃ c : Fin 3, 1 < (substitution c).length) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, the image of each finite prefix of $w$ is a prefix of $w$.",
+      "id": "infinite-fixed-point",
+      "lean_fragment": "  (∀ n : ℕ,\n    let image := ((List.range n).map word).flatMap substitution\n    image = (List.range image.length).map word)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-91107ccd477fbbfacd3ec01f6b29b113e3f2c01e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition fixes the legal moves, the full table in increasing order, and existence of a three-letter substitution fixing the entire coded sequence.",
+      "credit": "Robbert Fokkink and Dan Rust posed the question in Section 10 of arXiv:1904.08339v2 on printed page 19 and gave Table 10 and a candidate substitution on printed page 18.",
+      "motivation": "The authors ask whether a finite substitution can describe all successive steps of the losing-position table in the parameter-three game.",
+      "statement": "List all nonzero $\\mathcal P$-positions of 3-Splythoff Nim in increasing order of the smaller pile size $A_n$. Write the resulting sequence as $(A_n,B_n)_{n\\ge 0}$, where $A_n\\le B_n$. A $\\mathcal P$-position is a position in which the player to move loses under optimal play. Define the step between consecutive entries by\n$$\ns_n=(A_{n+1}-A_n,\\ B_{n+1}-B_n)\\qquad(n\\ge 0).\n$$\n\nIs there a one-to-one assignment $d:\\{0,1,2\\}\\to\\mathbb Z^2$ of letters to step vectors, an infinite word $w=w_0w_1w_2\\cdots$ that uses all three letters, and a substitution $\\sigma$ on $\\{0,1,2\\}$ such that\n$$\nd(w_n)=s_n\\quad(n\\ge 0),\\qquad \\sigma(w)=w\\,?\n$$\nThe substitution replaces each letter by a nonempty finite word, at least one of length at least two, and acts on $w$ by concatenation. Equivalently, the image of each finite prefix of $w$ is a prefix of $w$.\n\nThe first three steps in Table 10 are $(1,6)$, $(1,4)$ and $(2,6)$, coded by $0$, $1$ and $2$ respectively. The authors suggest the candidate $\\sigma(0)=01$, $\\sigma(1)=2$, $\\sigma(2)=01$, where $01$ denotes the two-letter word.",
+      "title": "Fokkink and Rust’s Three-Letter Substitution Question for 3-Splythoff Nim"
+    },
+    "zh": {
+      "contribution": "Lean 固定走法、按较小堆递增的完整必败局面表，以及三字母步长词能否由同一替换保持不变。",
+      "credit": "Robbert Fokkink 与 Dan Rust 在 arXiv:1904.08339v2 第 10 节印刷第 19 页提出本问，并在印刷第 18 页的表 10 及其前一段给出初始数据与候选替换。",
+      "motivation": "作者询问在参数为三的双堆博弈中，有限的字母替换能否描述整张必败局面表的相邻步长。",
+      "statement": "将 3-Splythoff Nim 中所有非零必败局面（$\\mathcal P$ 局面）按较小堆的大小 $A_n$ 递增排列，记为 $(A_n,B_n)_{n\\ge 0}$，其中 $A_n\\le B_n$。$\\mathcal P$ 局面是指双方均采用最优策略时轮到走的一方会输的局面。相邻两项之间的步长定义为\n$$\ns_n=(A_{n+1}-A_n,\\ B_{n+1}-B_n)\\qquad(n\\ge 0).\n$$\n\n是否存在把三个字母一一对应到不同步长向量的映射 $d:\\{0,1,2\\}\\to\\mathbb Z^2$、用到全部三个字母的无穷词 $w=w_0w_1w_2\\cdots$ 和字母表 $\\{0,1,2\\}$ 上的替换 $\\sigma$，使得\n$$\nd(w_n)=s_n\\quad(n\\ge 0),\\qquad \\sigma(w)=w\\,?\n$$\n替换把每个字母映为非空有限词，其中至少一个像的长度不小于二。对 $w$ 施行替换时，依次连接各字母的像。等价地，$w$ 的任一有限前缀经替换后仍是 $w$ 的前缀。\n\n表 10 的前三步是 $(1,6)$、$(1,4)$ 和 $(2,6)$，依次用 $0$、$1$、$2$ 编码。作者给出的候选替换是 $\\sigma(0)=01$、$\\sigma(1)=2$、$\\sigma(2)=01$，其中 $01$ 表示由两个字母组成的词。",
+      "title": "Fokkink 与 Rust 关于 3-Splythoff Nim 的三字母替换问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-182245-7694-ThreeSplythoffStepSubstitution",
+  "review_scope": {
+    "boundary_cases": "The terminal pair (0,0) is losing and omitted from the step table. The first nonzero pair is (1,4). Empty residue cannot be split and the empty prefix imposes the empty equality.",
+    "correspondence": {
+      "conclusion": "There exist a table, a coding of all consecutive differences and a nonerasing substitution with a longer letter image for which the word is fixed.",
+      "correspondence": "The legal-move branches implement the source rules. The fuel bounds every play, integer subtraction defines the steps, and the images of all finite prefixes capture the infinite fixed-point equation.",
+      "definitions": "Use the normal-play sorted two-pile game with positive single removals, bounded positive double removals and optional splitting after a double empties a pile.",
+      "hypotheses": "The table ranges over exactly the sorted nonzero losing positions, and its smaller-pile coordinate strictly increases. The proposed coding uses all three letters with distinct decoded steps.",
+      "reviewer": "site-review-uNcF73WMnHc1U3au7n5leau7Bm1BKJC1XIbhqeqZVEY",
+      "scope": "The theorem target is the affirmative reading of the parameter-three branch. The original authors’ substitution and initial coding in Table 10 are recorded as candidate evidence.",
+      "source_statement": "The parameter-three case of the second sentence of the final Question in Section 10, printed page 19 of arXiv:1904.08339v2, with Table 10 on page 18."
+    },
+    "dependencies": "The target imports Mathlib and uses direct definitions for play and fixed words. The nearby ordinary Splythoff Nim results provide context for a different parameter and problem.",
+    "domains": "Pile sizes and table indices are natural numbers, steps are integer pairs, the alphabet is Fin 3 and substitution images are finite words on that alphabet.",
+    "nonvacuity": "Strict increase of the first coordinates and complete membership require an infinite table. Surjectivity uses every letter, and expansion excludes the identity substitution.",
+    "preparer": "site-publication-91107ccd477fbbfacd3ec01f6b29b113e3f2c01e",
+    "reviewer": "site-review-uNcF73WMnHc1U3au7n5leau7Bm1BKJC1XIbhqeqZVEY",
+    "source_sha256": "b6dd3135b895c9e4ad607de6a9024bbefcd215004389901504920452227e2cae",
+    "target_digest": "0e663fbaa1067ac38c144631fb76c219a688cb1f5a84ae1b5bd463d34c4dc51a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robbert Fokkink",
+      "Dan Rust"
+    ],
+    "locator": "arXiv:1904.08339v2, §10, printed p. 19, the case a = 3 in the second sentence of the closing Question. The candidate substitution and Table 10 are on printed p. 18.",
+    "path": "README.md",
+    "prior_credit": "Robbert Fokkink and Dan Rust posed the question, displayed the initial 3-Splythoff Nim positions in Table 10, and proposed the substitution with images 01, 2, and 01 for the letters 0, 1, and 2.",
+    "revision": "91107ccd477fbbfacd3ec01f6b29b113e3f2c01e",
+    "sha256": "b6dd3135b895c9e4ad607de6a9024bbefcd215004389901504920452227e2cae"
+  },
+  "source_digest": "b6dd3135b895c9e4ad607de6a9024bbefcd215004389901504920452227e2cae",
+  "sources": {
+    "README.md": {
+      "sha256": "b6dd3135b895c9e4ad607de6a9024bbefcd215004389901504920452227e2cae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev ThreeSplythoffPosition := ℕ × ℕ\n\ndef threeSplythoffSorted (x y : ℕ) : ThreeSplythoffPosition :=\n  (min x y, max x y)\n\ndef threeSplythoffMove (p q : ThreeSplythoffPosition) : Prop :=\n  (∃ x : ℕ, x < p.1 ∧ q = threeSplythoffSorted x p.2) ∨\n  (∃ y : ℕ, y < p.2 ∧ q = threeSplythoffSorted p.1 y) ∨\n  (∃ r s : ℕ,\n    0 < r ∧ r ≤ p.1 ∧ 0 < s ∧ s ≤ p.2 ∧ r < s + 3 ∧ s < r + 3 ∧\n    (q = threeSplythoffSorted (p.1 - r) (p.2 - s) ∨\n      ((r = p.1 ∨ s = p.2) ∧ 0 < q.1 ∧ q.1 ≤ q.2 ∧\n        q.1 + q.2 = (p.1 - r) + (p.2 - s))))\n\ndef threeSplythoffLosingWithin : ℕ → ThreeSplythoffPosition → Prop\n  | 0, _ => True\n  | n + 1, p =>\n      ∀ q : ThreeSplythoffPosition,\n        threeSplythoffMove p q → ¬ threeSplythoffLosingWithin n q\n\ndef threeSplythoffLosing (p : ThreeSplythoffPosition) : Prop :=\n  threeSplythoffLosingWithin (p.1 + p.2) p\n\ndef threeSplythoffTable (pos : ℕ → ThreeSplythoffPosition) : Prop :=\n  (∀ n : ℕ, (pos n).1 < (pos (n + 1)).1) ∧\n  (∀ p : ThreeSplythoffPosition,\n    (∃ n : ℕ, pos n = p) ↔ p.1 ≤ p.2 ∧ p ≠ (0, 0) ∧ threeSplythoffLosing p)\n\ndef threeSplythoffStep (p q : ThreeSplythoffPosition) : ℤ × ℤ :=\n  ((q.1 : ℤ) - (p.1 : ℤ), (q.2 : ℤ) - (p.2 : ℤ))\n\ndef threeSplythoffFixedWord (word : ℕ → Fin 3)\n    (substitution : Fin 3 → List (Fin 3)) : Prop :=\n  (∀ c : Fin 3, 0 < (substitution c).length) ∧\n  (∃ c : Fin 3, 1 < (substitution c).length) ∧\n  (∀ n : ℕ,\n    let image := ((List.range n).map word).flatMap substitution\n    image = (List.range image.length).map word)\n\ndef wishpool_target_prop : Prop :=\n  ∃ (pos : ℕ → ThreeSplythoffPosition) (word : ℕ → Fin 3)\n    (decode : Fin 3 → ℤ × ℤ) (substitution : Fin 3 → List (Fin 3)),\n    threeSplythoffTable pos ∧ Function.Surjective word ∧ Function.Injective decode ∧\n    (∀ n : ℕ, decode (word n) = threeSplythoffStep (pos n) (pos (n + 1))) ∧\n    threeSplythoffFixedWord word substitution\n",
+    "state": "preparing",
+    "target_digest": "0e663fbaa1067ac38c144631fb76c219a688cb1f5a84ae1b5bd463d34c4dc51a"
+  },
+  "target_id": "proposition"
+}

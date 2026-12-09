@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty pile can remain unchanged. The strict inequality forbids a removal from an empty pile, and permits emptying any positive pile.",
+      "clause": "piles-and-single-moves",
+      "conclusion": "The first two disjuncts exhaust legal single removals and return the unordered result in its sorted representative.",
+      "definitions": "The pile type is ℕ × ℕ, and the sorting helper places the smaller and larger residual sizes in the first and second coordinates.",
+      "dependencies": "The single-move branches use only natural order and the min/max sorting helper. Keeping the unchanged pile also preserves the total decrease.",
+      "hypotheses": "The new size is strictly below its original size, so a single removes a positive number within that pile, while the other pile keeps its size.",
+      "nonvacuity": "Either positive pile admits the choice of residual size zero, so single removals apply throughout the nonterminal position space.",
+      "quantifiers": "The position coordinates range over all natural numbers. Each single removal is an existential choice of a smaller residual pile in one coordinate.",
+      "scope_and_credit": "Section 1 describes the two-pile normal-play game. Section 2 retains single removals and restricts splitting to double removals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A difference of two is allowed and a difference of three is forbidden. The ordinary double can end with either or both residual piles empty.",
+      "clause": "double-removals",
+      "conclusion": "The standard double places the two residual pile sizes in sorted order and is always available when both positive removals satisfy the bounds.",
+      "definitions": "The two strict inequalities r < s + 3 and s < r + 3 express the magnitude of the removal difference being strictly below three.",
+      "dependencies": "Residual sizes use the original two pile sizes and the positive counts r and s. The sorting operation preserves their total.",
+      "hypotheses": "The bounds r ≤ p.1 and s ≤ p.2 ensure that residual natural subtraction gives ordinary subtraction inside each pile.",
+      "nonvacuity": "Removing one counter from each positive pile fits both inequalities, so the threshold allows double removals whenever both piles are positive.",
+      "quantifiers": "For a proposed double follower there must exist natural removal counts r and s, one for each pile and positive in both coordinates.",
+      "scope_and_credit": "The double rule is the parameter-three specialization of the opening paragraph of Section 10 on printed page 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Clearing both piles leaves total zero, and a single remaining counter leaves total one. In either case no two positive parts can fit.",
+      "clause": "splits",
+      "conclusion": "Every allowed partition of the residue into two positive piles is available as a single move, and the move reduces the total by r + s.",
+      "definitions": "The two new piles are sorted and positive because the first is positive and the second is at least as large. Their sum is the residual total.",
+      "dependencies": "The split branch depends on the double-removal bounds and keeps exactly the sum of the original residues after subtraction.",
+      "hypotheses": "One of the original piles must be cleared by the double. Both counts still satisfy the positive bounded removals and the parameter-three restriction.",
+      "nonvacuity": "When a permitted double clears one pile and leaves at least two counters, a sorted positive split exists with smaller part one.",
+      "quantifiers": "An eligible split uses the same existential r and s as the double move, and the target pair represents a choice of how to divide what remains.",
+      "scope_and_credit": "Section 2 restricts splits to doubles, and Section 10 extends this same option to the parameter-three game.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At total zero the zero-fuel clause is true. Every other sorted pair with first coordinate zero can move to (0,0). With first coordinate one, (1,4) is losing because all followers can reach (0,0).",
+      "clause": "normal-play-and-first-entry",
+      "conclusion": "With sufficient fuel the recurrence gives the normal-play outcome. The table begins with the least first coordinate among sorted nonzero losing pairs.",
+      "definitions": "A position is losing when each legal move reaches a nonlosing position. The fuel is the total pile size, which bounds each play length.",
+      "dependencies": "Induction on the fuel proves correctness for any pile total at most that fuel, since each move decreases the total by at least one.",
+      "hypotheses": "All move branches strictly decrease total size. Thus with fuel at least the current total the recursive call has enough fuel for its follower.",
+      "nonvacuity": "With first coordinate one, smaller positive second coordinates can be cleared by a double. Any larger second coordinate admits a single move to (1,4).",
+      "quantifiers": "At positive recursion fuel the normal-play test ranges over every possible follower. The table condition quantifies over every natural pair.",
+      "scope_and_credit": "Section 1 gives the losing-position convention and Table 10 starts at (1,4). The start follows from the game rules and the table predicates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index starts at zero, with the zero position excluded. A nonzero losing pair with the same first coordinate as another would admit a single move to the smaller second coordinate.",
+      "clause": "complete-increasing-table",
+      "conclusion": "The reverse direction requires every sorted nonzero losing pair to occur, and adjacent strict inequalities put them in the requested order.",
+      "definitions": "The first coordinate is the smaller pile size. ThreeSplythoffPosition stores the two coordinates, with their ordering checked by table membership.",
+      "dependencies": "Table membership uses the normal-play losing predicate and the original coordinate order. The strict ordering determines the enumeration if it exists.",
+      "hypotheses": "Every listed pair is sorted, nonzero and losing, by the forward direction of the membership equivalence.",
+      "nonvacuity": "Strict increase and complete membership forbid repetitions and finite-prefix witnesses. The enumeration is required as part of the existential claim.",
+      "quantifiers": "The table is existentially indexed by all natural n. Adjacent first coordinates strictly increase, and membership is characterized for every pair p.",
+      "scope_and_credit": "The A and B rows follow Table 10 on printed page 18, and the source question asks about the steps of the entire table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The difference at index zero goes from (1,4) to the next entry. Integer subtraction also gives the correct value if a later second coordinate decreases.",
+      "clause": "integer-successive-differences",
+      "conclusion": "The first coordinate of the resulting pair is A at index n + 1 minus A at n, and the second is the corresponding difference in B.",
+      "definitions": "The coordinates are cast to integers before subtracting, and the result is a pair of integer differences.",
+      "dependencies": "The step function is defined on two positions. The decoding equality fixes the order of those arguments in the target.",
+      "hypotheses": "A step uses consecutive positions in the increasing first-coordinate enumeration, so no moves of the game are asserted between them.",
+      "nonvacuity": "The index set is all natural numbers, and a valid infinite table supplies both entries at every index.",
+      "quantifiers": "For each natural n the relevant arguments of the step are the table positions at n and at n + 1 in that order.",
+      "scope_and_credit": "Table 10 on printed page 18 pairs adjacent columns with step letters. The formal difference applies the same rule throughout the table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is included and surjectivity reaches each of the three letters. The table itself supplies the nonzero starting position.",
+      "clause": "three-letter-coding",
+      "conclusion": "The equation identifies each letter’s decoded step with the adjacent difference, and the final conjunct requires the entire word to be fixed.",
+      "definitions": "The word has type ℕ → Fin 3, the decoder has type Fin 3 → ℤ × ℤ, and the substitution takes each letter to a finite list on that alphabet.",
+      "dependencies": "This uses the table, integer step and fixed-word predicates. The proposed substitution from Table 10 remains a possible witness to the existential.",
+      "hypotheses": "The table must satisfy the full enumeration predicate, the word must use every letter by surjectivity, and decoding must be one-to-one by injectivity.",
+      "nonvacuity": "Injection and surjection together require exactly three different realized step vectors, consistent with the three distinct initial steps in Table 10.",
+      "quantifiers": "The proposition existentially chooses one table, one infinite word, one decoding map and one substitution, then checks the same decoding map at every index.",
+      "scope_and_credit": "This is the parameter-three branch of the second sentence on printed page 19, in the affirmative direction of Fokkink and Rust’s question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An individual letter may have a length-one image, as in the source’s image of 1. The length bound is imposed separately from the fixed-word equations.",
+      "clause": "nonerasing-and-expanding-substitution",
+      "conclusion": "The conditions specify the nonerasing and expanding substitution convention exemplified by the parameter-three candidate.",
+      "definitions": "A substitution maps Fin 3 into lists of Fin 3. Expanded finite words are formed by concatenating these lists in their original order.",
+      "dependencies": "The conditions use list lengths and the same finite alphabet as the word. Positive lengths make concatenated images of longer prefixes unbounded in length.",
+      "hypotheses": "Each image is a nonempty list over the same alphabet. The infinite coding word uses all letters, so a longer image occurs in the word.",
+      "nonvacuity": "The proposed images 01, 2 and 01 meet the length conditions. A length-preserving substitution fixing a word that uses every letter would be the identity.",
+      "quantifiers": "Every one of the three letter images is required to have positive length, and there must be at least one letter whose image is longer than one.",
+      "scope_and_credit": "The paper’s Fibonacci, Tribonacci and parameter-three examples use this growth convention. The portal makes the convention explicit for the existential reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty prefix gives an empty image and equality with the empty initial segment. Positive n controls arbitrarily far positions of the word.",
+      "clause": "infinite-fixed-point",
+      "conclusion": "The image equals the initial segment of the original word of precisely its own length. As these lengths are unbounded this is equivalent to the fixed-point equation.",
+      "definitions": "List.range n enumerates indices 0 through n − 1. Mapping the word and applying flatMap gives the ordered concatenation of letter images.",
+      "dependencies": "Unbounded image lengths follow from nonerasure. The image length supplies the comparison prefix length and no extra shift of the word occurs.",
+      "hypotheses": "The images are all nonempty, so the image of the prefix of length n has length at least n and there is a well-defined infinite concatenation.",
+      "nonvacuity": "Any mismatched position in the purported infinite image is exposed by a finite prefix whose image length exceeds that position.",
+      "quantifiers": "The prefix condition holds universally for every finite length n, using the same word and the same substitution at each length.",
+      "scope_and_credit": "Section 10 asks whether the code word itself is fixed. Table 10 is finite evidence for the proposed substitution and the target checks the full word.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "02beb80267b24693a8959b7692c76990199a6059b2a541ed3a02cc6ebac6cef6",
+  "repository": "lean4human/L4H-20261209-182245-7694-ThreeSplythoffStepSubstitution",
+  "reviewer_operation": "site-review-uNcF73WMnHc1U3au7n5leau7Bm1BKJC1XIbhqeqZVEY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1 specifies piles, single removals and normal play. Section 2 limits splitting to a double, and Section 10 gives the parameter-dependent double and split rules. Printed page 19 asks whether the entire step code is fixed by a three-letter substitution in the parameter-three case. Printed page 18 supplies the initial table and example coding. The frozen clauses cover the full game, enumeration and differences, the existential witnesses, and the exact infinite fixed-point equation. The nonempty expansion convention follows the growth examples in the paper and makes the intended nontrivial reading explicit.",
+  "source_digest": "b6dd3135b895c9e4ad607de6a9024bbefcd215004389901504920452227e2cae",
+  "target_id": "proposition"
+}
