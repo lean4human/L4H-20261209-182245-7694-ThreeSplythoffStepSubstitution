@@ -24,6 +24,30 @@
           "value": "本题问一个有限的替换规则能否描述这个双堆游戏相邻必败局面之间的完整步长数列。"
         }
       },
+      "review": {
+        "boundary_cases": "The terminal pair (0,0) is losing and omitted from the step table. The first nonzero pair is (1,4). Empty residue cannot be split and the empty prefix imposes the empty equality.",
+        "correspondence": {
+          "conclusion": "There exist a table, a coding of all consecutive differences and a nonerasing substitution with a longer letter image for which the word is fixed.",
+          "correspondence": "The legal-move branches implement the source rules. The fuel bounds every play, integer subtraction defines the steps, and the images of all finite prefixes capture the infinite fixed-point equation.",
+          "definitions": "Use the normal-play sorted two-pile game with positive single removals, bounded positive double removals and optional splitting after a double empties a pile.",
+          "hypotheses": "The table ranges over exactly the sorted nonzero losing positions, and its smaller-pile coordinate strictly increases. The proposed coding uses all three letters with distinct decoded steps.",
+          "reviewer": "site-review-uNcF73WMnHc1U3au7n5leau7Bm1BKJC1XIbhqeqZVEY",
+          "scope": "The theorem target is the affirmative reading of the parameter-three branch. The original authors’ substitution and initial coding in Table 10 are recorded as candidate evidence.",
+          "source_statement": "The parameter-three case of the second sentence of the final Question in Section 10, printed page 19 of arXiv:1904.08339v2, with Table 10 on page 18."
+        },
+        "dependencies": "The target imports Mathlib and uses direct definitions for play and fixed words. The nearby ordinary Splythoff Nim results provide context for a different parameter and problem.",
+        "domains": "Pile sizes and table indices are natural numbers, steps are integer pairs, the alphabet is Fin 3 and substitution images are finite words on that alphabet.",
+        "evidence": {
+          "audit_sha256": "29a37faf9334d52982fd13aec977728fe79bc8adfd98db87ee13a77e279de5d0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "02beb80267b24693a8959b7692c76990199a6059b2a541ed3a02cc6ebac6cef6"
+        },
+        "nonvacuity": "Strict increase of the first coordinates and complete membership require an infinite table. Surjectivity uses every letter, and expansion excludes the identity substitution.",
+        "preparer": "site-publication-91107ccd477fbbfacd3ec01f6b29b113e3f2c01e",
+        "reviewer": "site-review-uNcF73WMnHc1U3au7n5leau7Bm1BKJC1XIbhqeqZVEY",
+        "source_sha256": "b6dd3135b895c9e4ad607de6a9024bbefcd215004389901504920452227e2cae",
+        "target_digest": "0e663fbaa1067ac38c144631fb76c219a688cb1f5a84ae1b5bd463d34c4dc51a"
+      },
       "source": {
         "authors": [
           "Robbert Fokkink",
@@ -35,7 +59,7 @@
         "revision": "91107ccd477fbbfacd3ec01f6b29b113e3f2c01e",
         "sha256": "b6dd3135b895c9e4ad607de6a9024bbefcd215004389901504920452227e2cae"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0e663fbaa1067ac38c144631fb76c219a688cb1f5a84ae1b5bd463d34c4dc51a"
     }
   }
