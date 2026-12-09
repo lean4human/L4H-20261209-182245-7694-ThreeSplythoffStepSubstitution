@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-182245-7694-ThreeSplythoffStepSubstitution",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "List all nonzero $\\mathcal P$-positions of 3-Splythoff Nim in increasing order of the smaller pile size $A_n$. Write the resulting sequence as $(A_n,B_n)_{n\\ge 0}$, where $A_n\\le B_n$. A $\\mathcal P$-position is a position in which the player to move loses under optimal play. Define the step between consecutive entries by\n$$\ns_n=(A_{n+1}-A_n,\\ B_{n+1}-B_n)\\qquad(n\\ge 0).\n$$\n\nIs there a one-to-one assignment $d:\\{0,1,2\\}\\to\\mathbb Z^2$ of letters to step vectors, an infinite word $w=w_0w_1w_2\\cdots$ that uses all three letters, and a substitution $\\sigma$ on $\\{0,1,2\\}$ such that\n$$\nd(w_n)=s_n\\quad(n\\ge 0),\\qquad \\sigma(w)=w\\,?\n$$\nThe substitution replaces each letter by a nonempty finite word, at least one of length at least two, and acts on $w$ by concatenation. Equivalently, the image of each finite prefix of $w$ is a prefix of $w$.\n\nThe first three steps in Table 10 are $(1,6)$, $(1,4)$ and $(2,6)$, coded by $0$, $1$ and $2$ respectively. The authors suggest the candidate $\\sigma(0)=01$, $\\sigma(1)=2$, $\\sigma(2)=01$, where $01$ denotes the two-letter word.",
+          "title": "Fokkink and Rust’s Three-Letter Substitution Question for 3-Splythoff Nim",
+          "value": "The question asks whether a finite substitution describes the entire sequence of steps between consecutive losing positions in this two-pile game."
+        },
+        "zh": {
+          "statement": "将 3-Splythoff Nim 中所有非零必败局面（$\\mathcal P$ 局面）按较小堆的大小 $A_n$ 递增排列，记为 $(A_n,B_n)_{n\\ge 0}$，其中 $A_n\\le B_n$。$\\mathcal P$ 局面是指双方均采用最优策略时轮到走的一方会输的局面。相邻两项之间的步长定义为\n$$\ns_n=(A_{n+1}-A_n,\\ B_{n+1}-B_n)\\qquad(n\\ge 0).\n$$\n\n是否存在把三个字母一一对应到不同步长向量的映射 $d:\\{0,1,2\\}\\to\\mathbb Z^2$、用到全部三个字母的无穷词 $w=w_0w_1w_2\\cdots$ 和字母表 $\\{0,1,2\\}$ 上的替换 $\\sigma$，使得\n$$\nd(w_n)=s_n\\quad(n\\ge 0),\\qquad \\sigma(w)=w\\,?\n$$\n替换把每个字母映为非空有限词，其中至少一个像的长度不小于二。对 $w$ 施行替换时，依次连接各字母的像。等价地，$w$ 的任一有限前缀经替换后仍是 $w$ 的前缀。\n\n表 10 的前三步是 $(1,6)$、$(1,4)$ 和 $(2,6)$，依次用 $0$、$1$、$2$ 编码。作者给出的候选替换是 $\\sigma(0)=01$、$\\sigma(1)=2$、$\\sigma(2)=01$，其中 $01$ 表示由两个字母组成的词。",
+          "title": "Fokkink 与 Rust 关于 3-Splythoff Nim 的三字母替换问题",
+          "value": "本题问一个有限的替换规则能否描述这个双堆游戏相邻必败局面之间的完整步长数列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robbert Fokkink",
+          "Dan Rust"
+        ],
+        "locator": "arXiv:1904.08339v2, §10, printed p. 19, the case a = 3 in the second sentence of the closing Question. The candidate substitution and Table 10 are on printed p. 18.",
+        "path": "README.md",
+        "prior_credit": "Robbert Fokkink and Dan Rust posed the question, displayed the initial 3-Splythoff Nim positions in Table 10, and proposed the substitution with images 01, 2, and 01 for the letters 0, 1, and 2.",
+        "revision": "91107ccd477fbbfacd3ec01f6b29b113e3f2c01e",
+        "sha256": "b6dd3135b895c9e4ad607de6a9024bbefcd215004389901504920452227e2cae"
+      },
+      "state": "preparing",
+      "target_digest": "0e663fbaa1067ac38c144631fb76c219a688cb1f5a84ae1b5bd463d34c4dc51a"
+    }
+  }
 }
